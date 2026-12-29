@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+  <meta name="theme-color" content="#080b12">
+  <title>Gods of Wrath — Ashes of Aegea</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="game-shell">
+    <canvas id="world" aria-label="Gods of Wrath 3D game"></canvas>
+    <div class="vignette"></div>
+    <div class="grain"></div>
+    <div id="title-screen" class="screen visible">
+      <div class="title-top"><span class="sigil">✦</span><span>AN ORIGINAL MYTHIC SAGA</span><span class="sigil">✦</span></div>
+      <div class="title-lockup"><div class="overline">THE ASHES OF AEGEA</div><h1>GODS <i>OF</i><br>WRATH</h1><div class="title-rule"><span></span> A TALE OF VENGEANCE <span></span></div></div>
+      <div class="title-bottom"><div class="story-tease">WHEN THE GODS TOOK EVERYTHING,<br><em>ONE MORTAL CHOSE TO FIGHT BACK.</em></div>
+        <div class="menu-actions"><button class="primary-button" id="new-game"><span>BEGIN YOUR JOURNEY</span><b>↗</b></button><button class="text-button" id="continue-game">CONTINUE <span id="save-indicator">— NO SAVE FOUND</span></button></div>
+      </div>
+      <div class="title-corner">A E G E A <span>·</span> 001</div>
+    </div>
+    <div id="hud" class="hud hidden">
+      <div class="hud-left"><div class="hero-mark">A</div><div class="vitals"><div class="vital-label"><span>VITALITY</span><span id="hp-text">100 / 100</span></div><div class="bar"><i id="health-fill"></i></div><div class="vital-label magic-label"><span>WRATH</span><span id="mp-text">60 / 60</span></div><div class="bar magic"><i id="magic-fill"></i></div></div></div>
+      <div class="level-label"><span id="chapter-kicker">CHAPTER I · THE FALL</span><strong id="level-name">THE ASHEN SHORE</strong><small id="objective">Find a way through the ruins</small></div>
+      <div class="hud-right"><div class="relic-count">✧ <span id="relic-count">0</span><small>RELICS</small></div><button id="pause-button" class="icon-button" aria-label="Pause">Ⅱ</button></div>
+      <div id="boss-ui" class="boss-ui hidden"><div class="boss-name" id="boss-name">THE STONE WARDEN</div><div class="boss-bar"><i id="boss-fill"></i></div><div class="boss-sub">ANCIENT GUARDIAN</div></div>
+      <div id="prompt" class="prompt"></div>
+      <div id="toast" class="toast"></div>
+      <div id="subtitle" class="subtitle"></div>
+      <div class="controls-hint"><kbd>WASD</kbd> MOVE <kbd>SPACE</kbd> DODGE <kbd>J</kbd> LIGHT <kbd>K</kbd> HEAVY <kbd>E</kbd> INTERACT</div>
+      <div class="touch-controls" id="touch-controls"><div class="stick-zone" id="stick-zone"><div class="stick-base"><div class="stick-knob" id="stick-knob"></div></div></div><div class="touch-actions"><button data-action="special" class="touch-btn special"><span>✦</span><small>WRATH</small></button><button data-action="heavy" class="touch-btn heavy"><span>Ⅱ</span><small>HEAVY</small></button><button data-action="dodge" class="touch-btn dodge"><span>↗</span><small>DODGE</small></button><button data-action="interact" class="touch-btn interact"><span>◇</span><small>ACT</small></button><button data-action="attack" class="touch-btn attack"><span>⚔</span><small>STRIKE</small></button><button data-action="jump" class="touch-btn jump"><span>↑</span><small>JUMP</small></button></div></div>
+    </div>
+    <div id="pause-screen" class="screen modal-screen"><div class="modal-card"><div class="overline">THE WORLD HOLDS ITS BREATH</div><h2>PAUSED</h2><div class="modal-stats" id="pause-stats">CHAPTER I &nbsp;·&nbsp; THE ASHEN SHORE</div><button class="primary-button wide" id="resume-game"><span>RETURN TO BATTLE</span><b>↗</b></button><button class="secondary-button" id="save-quit">SAVE &amp; RETURN TO TITLE</button><button class="text-button" id="settings-button">SETTINGS <span>GRAPHICS · SOUND</span></button><div id="settings-panel" class="settings-panel hidden"><label>VISUAL QUALITY <select id="quality-select"><option value="high">HIGH</option><option value="medium">BALANCED</option><option value="low">PERFORMANCE</option></select></label><label>MUSIC <input type="range" id="music-volume" min="0" max="100" value="35"></label><label>AMBIENCE <input type="range" id="sfx-volume" min="0" max="100" value="75"></label></div></div></div>
+    <div id="story-screen" class="screen story-screen"><div class="story-line"><span id="story-chapter">PROLOGUE</span><p id="story-copy"></p><button id="skip-story">SKIP  ›</button></div></div>
+    <div id="complete-screen" class="screen modal-screen"><div class="modal-card complete-card"><div class="overline">THE FATES HAVE TURNED</div><h2 id="complete-title">CHAPTER CLEARED</h2><div class="laurel">✦ &nbsp; ✧ &nbsp; ✦</div><p id="complete-copy">The road to Olympus lies open.</p><div class="reward-line">✧ &nbsp; <span id="xp-reward">+250</span> EXPERIENCE &nbsp; · &nbsp; <span id="relic-reward">+1 RELIC</span></div><button class="primary-button wide" id="next-level"><span>CONTINUE THE SAGA</span><b>↗</b></button><button class="text-button" id="completion-title">RETURN TO TITLE</button></div></div>
+    <div id="flash" class="flash"></div>
+    <div class="screen-loader" id="loader"><div class="loader-mark">A</div><span>AWAKENING THE ANCIENT WORLD</span><i></i></div>
+  </main>
+  <script type="module" src="game.js"></script>
+</body>
+</html>
